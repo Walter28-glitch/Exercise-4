@@ -13,7 +13,7 @@ class BankAccount {
                 } else {
                     reject("Insufficient funds");
                 }
-            }, 1000); // Simulating network delay
+            }, 1000); 
         });
     }
 
@@ -33,7 +33,7 @@ class BankAccount {
     confirmTransaction() {
         return new Promise((resolve, reject) => {
             setTimeout(() => {
-                const success = Math.random() > 0.1; // 90% success rate
+                const success = Math.random() > 0.1; 
                 if (success) {
                     resolve("Transaction complete");
                 } else {
@@ -55,15 +55,16 @@ class BankAccount {
     }
 }
 
-// Example usage:
+
 const account = new BankAccount(1000);
 
-// Test successful transaction
+
 account.transfer(500)
     .then(result => console.log(result))
     .catch(error => console.error(error));
 
-// Test insufficient funds
+
 account.transfer(2000)
     .then(result => console.log(result))
+
     .catch(error => console.error(error));
